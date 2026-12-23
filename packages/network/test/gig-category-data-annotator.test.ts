@@ -195,6 +195,8 @@ test("a data annotator gig reads as writing_ops like a bookkeeper gig", () => {
   expect(parseGigPosting("post a gig: need a tutor to assist with two data annotators").slots).toBe(undefined);
   expect(parseGigPosting("post a gig: need a helper to help with two data-annotators").slots).toBe(undefined);
   expect(parseGigPosting("post a gig: need a data annotator class in Brooklyn, $50/hr").category).toBe(undefined);
+  expect(parseGigPosting("post a gig: need a data annotator's instructor in Brooklyn, $50/hr").category).not.toBe("writing_ops");
+  expect(parseGigPosting("post a gig: need data annotators' class in Brooklyn, $50/hr").category).not.toBe("writing_ops");
   expect(parseGigPosting("post a gig: need data annotator classes in Brooklyn, $50/hr").category).toBe(undefined);
   expect(parseGigPosting("post a gig: need a data annotating class in Brooklyn, $50/hr").category).toBe(undefined);
   expect(parseGigPosting("post a gig: need a data annotator lesson in Brooklyn, $50/hr").category).toBe(undefined);
@@ -215,6 +217,8 @@ test("a data annotator gig reads as writing_ops like a bookkeeper gig", () => {
   expect(parseGigPosting("post a gig: never hiring data annotators").slots).toBe(undefined);
   expect(parseGigPosting("post a gig: need data annotation lessons in Brooklyn, $50/hr").category).toBe(undefined);
   expect(parseGigPosting("post a gig: need a data annotator class in Brooklyn, $50/hr").category).toBe(undefined);
+  expect(parseGigPosting("post a gig: need a data annotator's instructor in Brooklyn, $50/hr").category).not.toBe("writing_ops");
+  expect(parseGigPosting("post a gig: need data annotators' class in Brooklyn, $50/hr").category).not.toBe("writing_ops");
   expect(isGigCommand("need data-annotators in Brooklyn, $50/hr")).toBe(true);
   expect(isGigCommand("hiring a data-annotator in Brooklyn, $50/hr")).toBe(true);
 });
